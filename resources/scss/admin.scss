@@ -1,0 +1,610 @@
+// Administration : complète AdminKit avec ses propres variables, donc le mode
+// sombre et la couleur primaire du core s'appliquent sans règle en plus.
+$line: var(--bs-border-color);
+
+.staff-admin {
+    .card-title { font-size: 1rem; }
+    .form-label, legend { font-weight: 600; font-size: .9rem; }
+}
+
+.staff-panel legend { font-weight: 600; font-size: .9rem; }
+.staff-panel .form-label { font-weight: 600; }
+
+// ---- Carte de visite ----
+.staff-promo {
+    overflow: hidden;
+
+    &-id {
+        padding: 1.5rem;
+        color: #fff;
+        background: linear-gradient(135deg, #4338ca, #7c3aed);
+    }
+
+    &-logo {
+        display: grid;
+        place-items: center;
+        flex: none;
+        width: 3rem;
+        height: 3rem;
+        border-radius: .6rem;
+        font-size: 1.4rem;
+        background: rgba(255, 255, 255, .18);
+    }
+
+    &-name { font-size: 1.05rem; font-weight: 600; }
+    &-job { font-size: .85rem; opacity: .85; }
+    &-bio { margin: 1rem 0; }
+
+    &-col {
+        padding: 1.25rem 1rem;
+
+        & + & { border-left: 1px solid $line; }
+    }
+
+    &-title { margin: 0 .5rem .5rem; font-size: .9rem; }
+
+    &-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    }
+
+    &-link {
+        display: flex;
+        align-items: center;
+        gap: .65rem;
+        padding: .5rem;
+        border-radius: .4rem;
+        color: var(--bs-body-color);
+
+        &:hover {
+            color: var(--bs-body-color);
+            text-decoration: none;
+            background: var(--bs-tertiary-bg);
+        }
+    }
+
+    &-icon {
+        display: grid;
+        place-items: center;
+        flex: none;
+        width: 2.1rem;
+        height: 2.1rem;
+        border-radius: .4rem;
+        color: #7c3aed;
+        background: rgba(124, 58, 237, .13);
+    }
+
+    &-text {
+        flex: 1;
+        min-width: 0;
+        line-height: 1.3;
+
+        strong, small { display: block; }
+        small { color: var(--bs-secondary-color); }
+    }
+
+    &-like {
+        flex: none;
+        font-size: .8rem;
+        font-weight: 600;
+        color: var(--bs-danger);
+    }
+}
+
+[data-bs-theme="dark"] .staff-promo-icon { color: #b69cff; }
+
+@media (max-width: 767.98px) {
+    .staff-promo-col + .staff-promo-col { border-left: 0; border-top: 1px solid $line; }
+}
+
+// ---- Rôles ----
+.staff-tabs .nav-link { font-weight: 600; }
+
+.staff-count { font-size: .8em; font-weight: 600; opacity: .65; }
+
+.staff-roles, .staff-role-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+}
+
+.staff-role-list:empty { display: none; }
+
+.staff-role {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    padding: .5rem .8rem;
+    border: 0;
+    border-radius: 2rem;
+    font-weight: 600;
+    color: inherit;
+    background: var(--bs-tertiary-bg);
+
+    &:hover { background: var(--bs-border-color); }
+    &.is-active { color: #fff; background: var(--bs-primary); }
+}
+
+// Le crayon fait partie de la pastille : on voit tout de suite quel rôle il modifie.
+.staff-role-item {
+    display: inline-flex;
+    border-radius: 2rem;
+    background: color-mix(in srgb, var(--role) 15%, transparent);
+
+    .staff-role { padding-right: .4rem; background: none; }
+    .staff-role.is-active { color: inherit; }
+    &:hover { background: color-mix(in srgb, var(--role) 26%, transparent); }
+    &:has(.is-active) {
+        background: color-mix(in srgb, var(--role) 26%, transparent);
+        box-shadow: inset 0 0 0 2px var(--role);
+    }
+}
+
+.staff-role-edit {
+    padding: 0 .75rem 0 .3rem;
+    border: 0;
+    border-radius: 2rem;
+    font-size: .8rem;
+    color: var(--bs-secondary-color);
+    background: none;
+
+    &:hover, &:focus-visible { color: var(--bs-body-color); }
+}
+
+.staff-role-new { color: var(--bs-primary); background: none; }
+
+.staff-dot {
+    flex: none;
+    width: .7rem;
+    height: .7rem;
+    border-radius: 50%;
+    background: var(--role);
+}
+
+.staff-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .75rem 1rem;
+    margin: 1.25rem 0;
+}
+
+.staff-handle {
+    flex: none;
+    color: var(--bs-secondary-color);
+    cursor: grab;
+}
+
+.staff-icon-btn {
+    flex: none;
+    color: var(--bs-secondary-color);
+
+    &:hover, &:focus-visible { color: var(--bs-primary); background: var(--bs-tertiary-bg); }
+}
+
+.staff-icon-danger:hover, .staff-icon-danger:focus-visible { color: var(--bs-danger); }
+
+// Le texte reste lisible quelle que soit la couleur choisie : elle teinte la pastille.
+.staff-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    padding: .1rem .55rem;
+    border-radius: 1rem;
+    font-size: .78rem;
+    font-weight: 600;
+    color: var(--bs-body-color);
+    background: color-mix(in srgb, var(--role) 20%, transparent);
+
+    &::before {
+        content: "";
+        width: .5rem;
+        height: .5rem;
+        border-radius: 50%;
+        background: var(--role);
+    }
+}
+
+.staff-badge-lg { padding: .4rem 1rem; font-size: 1rem; }
+
+.staff-swatches {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: .5rem;
+
+    button {
+        height: 2rem;
+        border: 0;
+        border-radius: .4rem;
+
+        &.is-active { box-shadow: 0 0 0 2px var(--bs-secondary-bg), 0 0 0 4px var(--bs-body-color); }
+    }
+
+    .form-control-color { grid-column: span 2; width: 100%; height: 2rem; padding: .2rem; }
+}
+
+// ---- Membres ----
+.staff-search {
+    position: relative;
+    flex: 0 1 280px;
+
+    .bi { position: absolute; left: .8rem; top: 50%; transform: translateY(-50%); color: var(--bs-secondary-color); }
+    input { padding-left: 2.3rem; }
+}
+
+.staff-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(190px, 45%), 1fr));
+    gap: 1rem;
+
+    &.is-locked .staff-handle { visibility: hidden; }
+}
+
+// Carte d'identité : la couleur du premier rôle habille la carte.
+.staff-member {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-bottom: 1rem;
+    border-radius: .9rem;
+    overflow: hidden;
+    text-align: center;
+    cursor: pointer;
+    background: var(--bs-secondary-bg);
+    box-shadow: 0 0 0 1px $line, 0 1px 3px rgba(0, 0, 0, .05);
+    transition: transform .18s ease, box-shadow .18s ease;
+
+    &:hover, &:focus-within {
+        transform: translateY(-3px);
+        box-shadow: 0 0 0 2px var(--role), 0 12px 26px -10px color-mix(in srgb, var(--role) 65%, transparent);
+    }
+
+    &[hidden] { display: none; }
+    &.sortable-ghost { opacity: .35; }
+
+    &-cover {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        width: 100%;
+        height: 4.6rem;
+        padding: .5rem .6rem;
+        background: linear-gradient(135deg, var(--role), color-mix(in srgb, var(--role) 62%, #1b1240));
+
+        .staff-handle { font-size: 1.1rem; color: rgba(255, 255, 255, .8); }
+    }
+
+    &-delete {
+        display: grid;
+        place-items: center;
+        width: 1.8rem;
+        height: 1.8rem;
+        border-radius: 50%;
+        color: #fff;
+        background: rgba(0, 0, 0, .25);
+        transition: opacity .15s;
+
+        &:hover, &:focus-visible { color: #fff; background: var(--bs-danger); }
+    }
+
+    &-name {
+        max-width: 100%;
+        margin-top: .5rem;
+        padding: 0 .75rem;
+        border: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: inherit;
+        background: none;
+
+        &:focus-visible { outline: none; }
+    }
+
+    &-links {
+        display: flex;
+        gap: .7rem;
+        min-height: 1.4rem;
+        margin-top: auto;
+        padding-top: .75rem;
+        color: var(--bs-secondary-color);
+    }
+}
+
+// Au doigt, il n'y a pas de survol : le bouton reste visible.
+@media (hover: hover) {
+    .staff-member:not(:hover):not(:focus-within) .staff-member-delete { opacity: 0; }
+}
+
+.staff-badges { display: flex; flex-wrap: wrap; justify-content: center; gap: .3rem; margin-top: .4rem; padding: 0 .6rem; }
+
+.staff-avatar {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 5.6rem;
+    height: 5.6rem;
+    margin-top: -3rem;
+    border: 4px solid var(--bs-secondary-bg);
+    border-radius: 50%;
+    object-fit: cover;
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--role);
+    background: var(--bs-tertiary-bg);
+}
+
+.staff-add {
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: .5rem;
+    min-height: 13rem;
+    border: 2px dashed $line;
+    border-radius: .9rem;
+    font-weight: 600;
+    color: var(--bs-secondary-color);
+    background: none;
+
+    .bi { font-size: 1.6rem; }
+    &[hidden] { display: none; }
+    &:hover, &:focus-visible { border-color: var(--bs-primary); color: var(--bs-primary); }
+}
+
+.staff-group-title {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    margin: 1.5rem 0 .75rem;
+
+    &:first-child { margin-top: 0; }
+    .staff-badge { font-size: .9rem; }
+}
+
+.staff-empty {
+    padding: 4rem 1.5rem;
+    text-align: center;
+
+    > .bi { font-size: 3rem; color: var(--bs-primary); }
+}
+
+// ---- Panneau membre ----
+.staff-panel {
+    --bs-offcanvas-width: min(620px, 100vw);
+    --bs-offcanvas-bg: var(--bs-secondary-bg);
+
+    &-footer { display: flex; gap: .5rem; padding: 1rem; border-top: 1px solid $line; }
+}
+
+.staff-identity { display: flex; align-items: flex-start; gap: 1.25rem; margin-bottom: 1.5rem; }
+
+.staff-photo {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 6.5rem;
+    height: 6.5rem;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 2.6rem;
+    color: var(--bs-secondary-color);
+    background: var(--bs-tertiary-bg);
+
+    img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+
+    &-edit {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        display: grid;
+        place-items: center;
+        width: 2rem;
+        height: 2rem;
+        border: 2px solid var(--bs-secondary-bg);
+        border-radius: 50%;
+        font-size: .9rem;
+        color: #fff;
+        background: var(--bs-primary);
+    }
+}
+
+div:focus-within > .staff-photo { outline: 3px solid rgba(var(--bs-primary-rgb), .4); }
+
+.staff-chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+
+.staff-chip {
+    cursor: pointer;
+
+    input { position: absolute; opacity: 0; }
+
+    span {
+        display: inline-flex;
+        align-items: center;
+        gap: .45rem;
+        padding: .4rem .85rem;
+        border: 1px solid $line;
+        border-radius: 2rem;
+        font-weight: 600;
+
+        &::before {
+            content: "";
+            width: .65rem;
+            height: .65rem;
+            border-radius: 50%;
+            background: var(--role);
+        }
+    }
+
+    input:checked + span {
+        border-color: var(--role);
+        background: color-mix(in srgb, var(--role) 20%, transparent);
+        box-shadow: inset 0 0 0 1px var(--role);
+    }
+
+    input:focus-visible + span { outline: 3px solid rgba(var(--bs-primary-rgb), .4); }
+}
+
+.staff-presets { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .75rem; }
+
+.staff-link {
+    padding: .35rem 0;
+
+    &-name { flex: 0 0 8.5rem; }
+
+    &-icon {
+        width: 2.3rem;
+        height: 2.3rem;
+        border: 1px solid $line;
+        border-radius: .4rem;
+        color: inherit;
+        background: var(--bs-tertiary-bg);
+    }
+}
+
+@media (max-width: 575.98px) {
+    .staff-link-name { flex-basis: 5.5rem; }
+}
+
+.staff-icon-menu { width: 17rem; padding: .75rem; }
+
+.staff-icon-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: .25rem;
+    margin-bottom: .6rem;
+
+    button {
+        height: 2.2rem;
+        border: 0;
+        border-radius: .35rem;
+        font-size: 1.1rem;
+        color: inherit;
+        background: none;
+
+        &:hover, &:focus-visible { background: var(--bs-tertiary-bg); }
+    }
+}
+
+// Les menus de TinyMCE doivent passer au-dessus du panneau.
+.tox-tinymce-aux { z-index: 1100 !important; }
+
+// ---- Affichage ----
+.staff-styles {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .6rem;
+    margin-bottom: .5rem;
+}
+
+.staff-style {
+    cursor: pointer;
+    text-align: center;
+
+    input { position: absolute; opacity: 0; }
+
+    &-art {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: .4rem;
+        height: 5.2rem;
+        padding: .5rem;
+        border: 2px solid $line;
+        border-radius: .5rem;
+        overflow: hidden;
+        background: var(--bs-tertiary-bg);
+    }
+
+    input:checked ~ &-art {
+        border-color: var(--bs-primary);
+        background: rgba(var(--bs-primary-rgb), .1);
+    }
+
+    input:focus-visible ~ &-art { outline: 3px solid rgba(var(--bs-primary-rgb), .4); }
+
+    &-row {
+        display: flex;
+        justify-content: center;
+        gap: .3rem;
+
+        i {
+            width: 1.5rem;
+            height: 2.4rem;
+            border-radius: .2rem;
+            background: var(--bs-secondary-color);
+            opacity: .45;
+        }
+    }
+
+    .is-rounded i { height: 1.5rem; border-radius: 50%; }
+
+    // Un carrousel déborde de son cadre : la carte du centre est au premier plan.
+    .is-slider i { flex: none; width: 2.2rem; }
+    .is-slider i:nth-child(2) { opacity: .8; }
+
+    .is-grouped .staff-style-row { align-items: center; }
+    .is-grouped i { height: 1.3rem; }
+    .is-grouped.is-rounded i { width: 1.3rem; }
+    .is-grouped .staff-style-row::before {
+        content: "";
+        flex: none;
+        width: .4rem;
+        height: 1.3rem;
+        border-radius: .2rem;
+        background: var(--bs-primary);
+    }
+    .is-grouped .staff-style-row + .staff-style-row::before { background: var(--bs-warning); }
+
+    &-name { display: block; margin-top: .3rem; font-size: .82rem; font-weight: 600; line-height: 1.25; }
+}
+
+// La piste du core a la couleur du fond des cartes.
+.staff-admin .form-range {
+    &::-webkit-slider-runnable-track { background: var(--bs-border-color); }
+    &::-moz-range-track { background: var(--bs-border-color); }
+}
+
+.staff-display-footer {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    border-top: 1px solid $line;
+
+    .is-dirty { font-weight: 600; color: var(--bs-body-color) !important; }
+}
+
+.staff-preview {
+    overflow: hidden;
+
+    &-stage {
+        position: relative;
+        height: clamp(420px, 68vh, 820px);
+        overflow: hidden;
+        border-top: 1px solid $line;
+        background: var(--bs-tertiary-bg);
+
+        iframe {
+            position: absolute;
+            top: 0;
+            border: 0;
+            transform-origin: 0 0;
+            transition: opacity .15s;
+        }
+
+        &.is-loading iframe { opacity: .5; }
+    }
+}
+
+@media (min-width: 1200px) {
+    .staff-preview { position: sticky; top: 1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .staff-member, .staff-preview-stage iframe { transition: none; }
+    .staff-member:hover { transform: none; }
+}

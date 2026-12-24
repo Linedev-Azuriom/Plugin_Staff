@@ -1,5 +1,8 @@
-<div class="row gy-4 justify-content-{{ $alignment }}">
-    @foreach($staffs as $staff)
-        @includeIf('staff::styles.atoms._rounded')
-    @endforeach
+@include('staff::styles._assets')
+<div class="staff-view {{ $staffClasses }}" style="{{ $staffVars }}">
+    <div class="staff-cards">
+        @foreach($staffs as $staff)
+            @include('staff::styles.atoms._rounded')
+        @endforeach
+    </div>
 </div>

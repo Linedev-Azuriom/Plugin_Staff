@@ -4,12 +4,11 @@ namespace Azuriom\Plugin\Staff\Providers;
 
 use Azuriom\Extensions\Plugin\BasePluginServiceProvider;
 use Azuriom\Models\Permission;
-use Azuriom\Plugin\Staff\Models\Setting;
 use Azuriom\Plugin\Staff\Models\Staff;
 use Azuriom\Plugin\Staff\Models\Tag;
+use Azuriom\Plugin\Staff\Support\StyleComposer;
 use Illuminate\Database\Eloquent\Relations\Relation;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Facades\View;
 
 class StaffServiceProvider extends BasePluginServiceProvider
 {
@@ -43,6 +42,8 @@ class StaffServiceProvider extends BasePluginServiceProvider
         $this->registerRouteDescriptions();
 
         $this->registerAdminNavigation();
+
+        View::composer('staff::styles.*', StyleComposer::class);
 
         Relation::morphMap([
             'staff' => Staff::class,
@@ -79,7 +80,7 @@ class StaffServiceProvider extends BasePluginServiceProvider
                 'type'       => 'link',
                 'icon'       => 'bi bi-person-lines-fill',
                 'route'      => 'staff.admin.index',
-                'permission' => 'staff.staff',
+                'permission' => 'staff.admin',
             ],
         ];
     }

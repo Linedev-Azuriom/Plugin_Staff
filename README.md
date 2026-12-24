@@ -1,6 +1,6 @@
 # Staff — Plugin Azuriom
 
-> **Version** 1.4.0 · **Auteur** [Latshow](https://linedev.fr) · **Market** [azuriom.com/resources/73](https://market.azuriom.com/resources/73)
+> **Version** 1.5.0 · **Auteur** [Latshow](https://linedev.fr) · **Market** [azuriom.com/resources/73](https://market.azuriom.com/resources/73)
 
 ---
 
@@ -12,6 +12,9 @@
 
 ### Fonctionnalités
 
+- **Une administration sur une seule page** — l'équipe et ses rôles d'un côté, l'affichage de l'autre
+- **Fiche membre en panneau** — photo, rôles à cocher, liens en un clic, description
+- **Aperçu en direct** — votre vraie page, sur ordinateur, tablette et téléphone, avant d'enregistrer
 - **6 styles d'affichage** configurables depuis l'administration
   - `Slider` — Carousel défilant (Glide.js)
   - `List` — Cartes en liste (image pleine largeur)
@@ -59,7 +62,6 @@ plugins/staff/
 │   │   └── Admin/
 │   │       ├── AdminController  # CRUD membres + réordonnancement
 │   │       ├── TagController    # CRUD tags + réordonnancement
-│   │       ├── LinkController   # Suppression et réordonnancement des liens
 │   │       └── SettingController# Sauvegarde des paramètres
 │   ├── Models/
 │   │   ├── Staff                # Modèle membre (belongsToMany tags, hasMany links)
@@ -85,7 +87,7 @@ plugins/staff/
 |---|---|
 | `staff.admin` | Accès complet à l'administration du plugin |
 
-### Captures d'écran
+### Styles d'affichage
 
 | Style | Aperçu |
 |---|---|
@@ -106,6 +108,9 @@ plugins/staff/
 
 ### Features
 
+- **One-page administration** — the team and its roles on one tab, the display on the other
+- **Member panel** — photo, clickable roles, one-click links, description
+- **Live preview** — your real page on desktop, tablet and phone, before saving
 - **6 configurable display styles** managed from the admin panel
   - `Slider` — Scrolling carousel (Glide.js)
   - `List` — Card list (full-width image)
@@ -153,7 +158,6 @@ plugins/staff/
 │   │   └── Admin/
 │   │       ├── AdminController  # Member CRUD + reordering
 │   │       ├── TagController    # Tag CRUD + reordering
-│   │       ├── LinkController   # Link deletion and reordering
 │   │       └── SettingController# Settings persistence
 │   ├── Models/
 │   │   ├── Staff                # Member model (belongsToMany tags, hasMany links)
@@ -193,16 +197,7 @@ Slider styles use Glide.js native breakpoints: 3 per view on desktop, 2 on table
 
 ## Changelog
 
-### 1.4.0
-- Full admin UI redesign with Bootstrap 5.3 (no custom CSS dependencies)
-- 6 display styles with live preview in settings
-- Tabbed admin interface (Staff / Tags / Settings in one page)
-- Role-grouped view with drag-and-drop preserved order
-- Configurable avatar size (90–320 px) with responsive `min()` CSS
-- Automatic responsive columns (lg: configured / md: 2 / xs: 1)
-- Tags and Staff now sorted by position in all grouped views
-- Glide.js fix for Tags — Slider (multiple carousels on same page)
-- Removed unused routes (tags index/create standalone pages)
+See [CHANGELOG.md](CHANGELOG.md).
 
 ---
 

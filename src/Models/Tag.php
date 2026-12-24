@@ -35,6 +35,6 @@ class Tag extends Model
      */
     public function staffs()
     {
-        return $this->morphedByMany(Staff::class, 'taggable');
+        return $this->morphedByMany(Staff::class, 'taggable', 'staff_taggables');
     }
 }

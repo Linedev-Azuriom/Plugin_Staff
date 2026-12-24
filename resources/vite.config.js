@@ -27,6 +27,8 @@ export default defineConfig(({ mode }) => ({
             input: {
                 script: 'js/script.js',
                 style: 'scss/style.scss',
+                admin: 'js/admin.js',
+                'admin-style': 'scss/admin.scss',
             },
             output: {
                 entryFileNames: 'js/[name].js',

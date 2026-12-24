@@ -1,60 +1,228 @@
-// `@use ... as *` remplace `@import`, deprecie et supprime dans Dart Sass 3.0.
-// `as *` conserve la portee globale : les futures variables et mixins restent
-// utilisables sans prefixe de namespace.
-@use "mixin" as *;
-@use "variables" as *;
+// Page publique. Ces vues s'affichent aussi dans des thèmes sans Bootstrap ou qui le
+// redéfinissent : la mise en page et les photos ne dépendent que de ce fichier. Les cartes
+// gardent la classe `card` pour prendre les couleurs du thème.
 
-#staff {
+.staff-view {
+    --staff-gap: 1.25rem;
+    --staff-per-row: 1;
+    // Selon la place disponible, et non l'écran : un thème peut l'afficher dans une colonne étroite.
+    container: staff / inline-size;
+    text-align: start;
 
-    .card {
-        min-width: 250px;
+    &.is-center { text-align: center; }
+    &.is-end { text-align: end; }
+}
 
-        &:active {
-            .description {
-                transform: translateY(0);
-                transition: transform 0.321s ease-in;
-            }
-        }
+.staff-view .staff-cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--staff-gap);
+    margin: 0;
 
-        .description {
-            transform: translateY(-105%);
-            width: 100%;
-            transition: transform .3s ease-in;
-            height: 230px;
-            overflow-y: auto;
-            z-index: 2;
-        }
+    > .staff-card {
+        flex: 0 0 auto;
+        // Un pixel de marge : les arrondis ne doivent pas renvoyer une carte à la ligne.
+        width: calc((100% - (var(--staff-per-row) - 1) * var(--staff-gap)) / var(--staff-per-row) - .1px);
+    }
+}
+
+@container staff (min-width: 540px) {
+    .staff-cards { --staff-per-row: min(2, var(--staff-columns)); }
+}
+
+@container staff (min-width: 860px) {
+    .staff-cards { --staff-per-row: var(--staff-columns); }
+}
+
+.staff-view.is-center .staff-cards { justify-content: center; }
+.staff-view.is-end .staff-cards { justify-content: flex-end; }
+
+// ---- Carte ----
+.staff-view .staff-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    height: auto;
+    margin: 0;
+    overflow: hidden;
+    border: 0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .1);
+}
+
+.staff-view .staff-photo {
+    position: relative;
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 100%;
+    height: var(--staff-photo);
+    overflow: hidden;
+    background: rgba(128, 128, 128, .18);
+
+    // !important : beaucoup de thèmes imposent `height: auto` ou une taille aux images.
+    img {
+        position: absolute;
+        inset: 0;
+        display: block;
+        width: 100% !important;
+        height: 100% !important;
+        min-width: 0;
+        max-width: none !important;
+        max-height: none !important;
+        margin: 0;
+        object-fit: cover !important;
+        object-position: center;
     }
 
-    .img-hover-zoom--colorize {
-        img {
-            transition: transform .5s;
-        }
+    .bi { font-size: 3rem; opacity: .5; }
+}
 
-        &:hover {
-            img {
-                transform: scale(1.05);
-            }
-        }
+.staff-view .is-round {
+    text-align: center;
 
-        &.hover {
-            img {
-                filter: grayscale(100%);
-            }
-            &:hover {
-                img {
-                    filter: grayscale(0);
-                }
-            }
-        }
+    .staff-photo {
+        width: min(var(--staff-photo), 100% - 2rem);
+        height: auto;
+        aspect-ratio: 1;
+        margin: 1rem auto 0;
+        border-radius: 50%;
     }
 
-    .bi {
-        font-size: 1.5rem;
-        transition: transform .5s;
+    .staff-badges, .staff-links { justify-content: center; }
+}
 
-        &:hover {
-            transform: scale(1.1);
-        }
+.staff-view.is-grayscale .staff-photo img {
+    filter: grayscale(1);
+    transition: filter .3s ease;
+}
+
+.staff-view.is-grayscale .staff-card:hover img,
+.staff-view.is-grayscale .staff-card:focus-within img { filter: none; }
+
+.staff-view .staff-details {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: .6rem;
+    padding: 1rem;
+}
+
+.staff-view .staff-name { margin: 0; font-size: 1.1rem; line-height: 1.3; overflow-wrap: anywhere; }
+
+.staff-view .staff-description {
+    font-size: .9rem;
+    opacity: .8;
+    overflow-wrap: anywhere;
+
+    > :last-child { margin-bottom: 0; }
+    img { max-width: 100%; height: auto; }
+}
+
+.staff-view .staff-badges, .staff-view .staff-links { display: flex; flex-wrap: wrap; gap: .3rem; }
+.staff-view.is-center .staff-badges, .staff-view.is-center .staff-links { justify-content: center; }
+.staff-view.is-end .staff-badges, .staff-view.is-end .staff-links { justify-content: flex-end; }
+
+.staff-view .staff-badge, .staff-view .staff-role-name {
+    display: inline-block;
+    border-radius: 2rem;
+    font-weight: 700;
+    line-height: 1;
+    color: #fff;
+}
+
+.staff-view .staff-badge { padding: .35em .7em; font-size: .75rem; }
+.staff-view .staff-role-name { padding: .55em 1.05em; font-size: 1rem; }
+
+.staff-view .staff-links {
+    gap: .2rem;
+    margin-top: auto;
+
+    a {
+        display: grid;
+        place-items: center;
+        min-width: 1.9rem;
+        height: 1.9rem;
+        color: inherit;
+        text-decoration: none;
+        opacity: .7;
+
+        &:hover, &:focus-visible { opacity: 1; }
     }
+}
+
+.staff-view .staff-role-heading {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    margin: 2rem 0 1rem;
+
+    &:first-child { margin-top: 0; }
+    &::after { content: ""; flex: 1; border-top: 1px solid currentColor; opacity: .15; }
+}
+
+// ---- Carrousel ----
+.staff-view .staff-carousel {
+    position: relative;
+    text-align: center;
+
+    .glide__track { padding: .25rem 0 .75rem; }
+    .glide__slides { margin: 0; padding: 0; list-style: none; }
+    .glide__slide { display: flex; height: auto; margin-top: 0; margin-bottom: 0; }
+    .staff-card { width: 100%; }
+    .staff-photo { height: auto; aspect-ratio: 4 / 3; }
+    .staff-badges, .staff-links { justify-content: center; }
+
+    &.is-still .staff-carousel-dots, &.is-still .staff-carousel-arrows { display: none; }
+}
+
+.staff-view .staff-carousel-arrows button {
+    position: absolute;
+    z-index: 2;
+    top: 32%;
+    display: grid;
+    place-items: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    font-size: 1.1rem;
+    color: #1d1d22;
+    background: #fff;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, .3);
+    cursor: pointer;
+
+    &:first-child { left: .6rem; }
+    &:last-child { right: .6rem; }
+    &:hover { background: #ececf1; }
+}
+
+.staff-view .staff-carousel-dots {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.staff-view .staff-carousel-dot {
+    width: 1.4rem;
+    height: 1.4rem;
+    padding: 0;
+    border: 0;
+    color: inherit;
+    background: none;
+    cursor: pointer;
+
+    &::before {
+        content: "";
+        display: block;
+        width: .55rem;
+        height: .55rem;
+        margin: auto;
+        border-radius: 50%;
+        background: currentColor;
+        opacity: .3;
+    }
+
+    &:hover::before { opacity: .6; }
+    &.glide__bullet--active::before { opacity: 1; }
 }

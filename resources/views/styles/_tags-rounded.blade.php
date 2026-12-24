@@ -1,16 +1,16 @@
-<div class="row gy-4 justify-content-{{ $alignment }}">
+@include('staff::styles._assets')
+<div class="staff-view {{ $staffClasses }}" style="{{ $staffVars }}">
     @foreach($tags as $tag)
-        @php $groupStaffs = $staffs->filter(fn($s) => $s->tags->contains('id', $tag->id)); @endphp
-        @if($groupStaffs->isNotEmpty())
-            <div class="col-12 mt-3">
-                <div class="d-flex align-items-center gap-2">
-                    <span class="badge rounded-pill px-3 py-2 fs-6" style="background-color:{{ $tag->color }}">{{ $tag->name }}</span>
-                    <div class="border-top flex-grow-1 opacity-25"></div>
-                </div>
+        @php $members = $staffs->filter(fn ($member) => $member->tags->contains('id', $tag->id)); @endphp
+        @if($members->isNotEmpty())
+            <div class="staff-role-heading">
+                <span class="staff-role-name" style="background-color:{{ $tag->color }}">{{ $tag->name }}</span>
             </div>
-            @foreach($groupStaffs as $staff)
-                @includeIf('staff::styles.atoms._rounded')
-            @endforeach
+            <div class="staff-cards">
+                @foreach($members as $staff)
+                    @include('staff::styles.atoms._rounded')
+                @endforeach
+            </div>
         @endif
     @endforeach
 </div>

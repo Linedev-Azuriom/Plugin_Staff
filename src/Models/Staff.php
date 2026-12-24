@@ -47,6 +47,15 @@ class Staff extends Model
     protected $casts = ['position' => 'integer'];
 
     /**
+     * Photo envoyée, sinon skin Minecraft du pseudo, sinon rien.
+     */
+    public function photoUrl(int $size = 300): ?string
+    {
+        return $this->imageUrl()
+            ?? (game()->name() === 'Minecraft' ? 'https://mc-heads.net/avatar/'.urlencode($this->name).'/'.$size : null);
+    }
+
+    /**
      * Get all of the tags for the staff.
      */
     public function tags()
@@ -63,6 +72,14 @@ class Staff extends Model
         }
 
         return $user;
+    }
+
+    /**
+     * Les images insérées par l'éditeur sont dans la description, pas dans `content`.
+     */
+    public function getAttachmentsKey(): string
+    {
+        return 'description';
     }
 
     /**
