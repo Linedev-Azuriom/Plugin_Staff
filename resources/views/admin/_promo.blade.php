@@ -3,7 +3,7 @@
     <div class="row g-0">
         <div class="col-xl-4 staff-promo-id">
             <div class="d-flex align-items-center gap-3">
-                <span class="staff-promo-logo"><i class="bi bi-code-slash"></i></span>
+                <img class="staff-promo-logo" src="{{ plugin_asset('staff', 'image/promo/linedev.webp') }}" alt="" width="48" height="48">
                 <div>
                     <div class="staff-promo-name">Yoan Latchere — Latshow</div>
                     <div class="staff-promo-job">{{ trans('staff::admin.promo.job') }}</div>
@@ -27,7 +27,7 @@
             <h2 class="staff-promo-title">{{ trans('staff::admin.promo.my-sites') }}</h2>
             @foreach($promoSites as $site)
                 <a href="{{ $site['url'] }}" target="_blank" rel="noopener" class="staff-promo-link">
-                    <span class="staff-promo-icon"><i class="{{ $site['icon'] }}"></i></span>
+                    <img class="staff-promo-icon" src="{{ plugin_asset('staff', 'image/promo/'.$site['logo']) }}" alt="" width="34" height="34">
                     <span class="staff-promo-text">
                         <strong>{{ $site['name'] }}</strong>
                         <small>{{ trans('staff::admin.promo.descriptions.'.$site['key']) }}</small>
@@ -43,9 +43,11 @@
             <div class="staff-promo-grid">
                 @foreach($promoResources as $resource)
                     <a href="{{ $resource['url'] }}" target="_blank" rel="noopener" class="staff-promo-link">
-                        <span class="staff-promo-icon">
-                            <i class="bi {{ $resource['type'] === 'plugin' ? 'bi-puzzle' : 'bi-brush' }}"></i>
-                        </span>
+                        @isset($resource['logo'])
+                            <img class="staff-promo-icon" src="{{ plugin_asset('staff', 'image/promo/'.$resource['logo']) }}" alt="" width="34" height="34">
+                        @else
+                            <span class="staff-promo-icon staff-promo-icon-{{ $resource['key'] }}"><i class="bi {{ $resource['icon'] }}" aria-hidden="true"></i></span>
+                        @endisset
                         <span class="staff-promo-text">
                             <strong>{{ $resource['name'] }}</strong>
                             <small>{{ trans('staff::admin.promo.descriptions.'.$resource['key']) }}</small>
@@ -59,3 +61,7 @@
         </div>
     </div>
 </div>
+
+@unless($onServeurliste)
+    @include('staff::admin._serveurliste')
+@endunless

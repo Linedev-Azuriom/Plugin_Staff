@@ -5,7 +5,9 @@ namespace Azuriom\Plugin\Staff\Support;
 use Illuminate\Http\Client\Pool;
 use Illuminate\Http\Client\Response;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Schema;
 use Throwable;
 
 /**
@@ -18,19 +20,19 @@ class Promo
     public static function sites(): array
     {
         return [
-            ['key' => 'linedev', 'name' => 'LineDev', 'url' => 'https://lank.li/linedev', 'icon' => 'bi bi-code-slash'],
-            ['key' => 'serveurliste', 'name' => 'ServeurListe', 'url' => 'https://lank.li/serveurliste-1', 'icon' => 'bi bi-hdd-stack'],
-            ['key' => 'lank', 'name' => 'Lank', 'url' => 'https://lank.li/lank-li', 'icon' => 'bi bi-link-45deg'],
+            ['key' => 'linedev', 'name' => 'LineDev', 'url' => 'https://lank.li/linedev', 'logo' => 'linedev.webp'],
+            ['key' => 'serveurliste', 'name' => 'ServeurListe', 'url' => 'https://lank.li/serveurliste-1', 'logo' => 'serveurliste.webp'],
+            ['key' => 'lank', 'name' => 'Lank', 'url' => 'https://lank.li/lank-li', 'logo' => 'lank.webp'],
         ];
     }
 
     public static function resources(): array
     {
         $resources = [
-            ['id' => 73, 'key' => 'staff', 'name' => 'Plugin Staff', 'type' => 'plugin'],
-            ['id' => 30, 'key' => 'modernpro', 'name' => 'Modern Pro', 'type' => 'theme'],
-            ['id' => 71, 'key' => 'rainbow', 'name' => 'Rainbow', 'type' => 'theme'],
-            ['id' => 171, 'key' => 'zodpress', 'name' => 'ZodPress', 'type' => 'theme'],
+            ['id' => 73, 'key' => 'staff', 'name' => 'Plugin Staff', 'icon' => 'bi-people-fill'],
+            ['id' => 30, 'key' => 'modernpro', 'name' => 'Modern Pro', 'icon' => 'bi-layout-text-window'],
+            ['id' => 71, 'key' => 'rainbow', 'name' => 'Rainbow', 'icon' => 'bi-stars'],
+            ['id' => 171, 'key' => 'zodpress', 'name' => 'ZodPress', 'logo' => 'zodpress.svg'],
         ];
         $likes = self::likes(array_column($resources, 'id'));
 
@@ -38,6 +40,20 @@ class Promo
             'likes' => $likes[$resource['id']] ?? null,
             'url' => self::MARKET.'/resources/'.$resource['id'],
         ], $resources);
+    }
+
+    /**
+     * Vrai si le site a déjà un lien de vote ServeurListe : lu dans la base du site
+     * (plugin Vote), rien n'est envoyé ni demandé à l'extérieur.
+     */
+    public static function onServeurliste(): bool
+    {
+        try {
+            return Schema::hasTable('vote_sites')
+                && DB::table('vote_sites')->where('url', 'like', '%serveurliste.com%')->exists();
+        } catch (Throwable) {
+            return false;
+        }
     }
 
     /**

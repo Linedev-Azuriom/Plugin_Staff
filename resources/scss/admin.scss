@@ -27,8 +27,7 @@ $line: var(--bs-border-color);
         width: 3rem;
         height: 3rem;
         border-radius: .6rem;
-        font-size: 1.4rem;
-        background: rgba(255, 255, 255, .18);
+        background: #fff;
     }
 
     &-name { font-size: 1.05rem; font-weight: 600; }
@@ -92,6 +91,13 @@ $line: var(--bs-border-color);
 }
 
 [data-bs-theme="dark"] .staff-promo-icon { color: #b69cff; }
+
+.staff-promo {
+    img.staff-promo-icon, .staff-promo-icon-modernpro { box-shadow: 0 0 0 1px $line; }
+    .staff-promo-icon-staff { color: #fff; background: #4f3bd6; }
+    .staff-promo-icon-modernpro { color: #f7b500; background: #23242b; }
+    .staff-promo-icon-rainbow { color: #fff; background: linear-gradient(135deg, #ff4d6d, #b5179e 50%, #3a86ff); }
+}
 
 @media (max-width: 767.98px) {
     .staff-promo-col + .staff-promo-col { border-left: 0; border-top: 1px solid $line; }

@@ -27,6 +27,7 @@ class AdminController extends Controller
             'pendingId' => (string) Str::uuid(),
             'promoSites' => Promo::sites(),
             'promoResources' => Promo::resources(),
+            'onServeurliste' => Promo::onServeurliste(),
         ]);
     }
 

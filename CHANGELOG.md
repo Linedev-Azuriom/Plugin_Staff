@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.1
+- Optimised settings page: lighter card, site logos.
+- A small ServeurListe notice, which can be dismissed for good. It stays hidden if your vote sites already include ServeurListe.
+
 ## 1.5.0
 
 ### New administration

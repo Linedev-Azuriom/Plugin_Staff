@@ -5,3 +5,6 @@
 # `pnpm prod` les supprime, cette regle evite de les committer entre-temps.
 assets/css/*.map
 assets/js/*.map
+
+# Outil de livraison : local, hors du depot public.
+/deploy/
